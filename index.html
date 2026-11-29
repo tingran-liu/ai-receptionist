@@ -105,6 +105,7 @@ ul,ol{padding:0}
 @media (prefers-reduced-motion:reduce){.hero-card-inner{transform:none!important;transition:none}}
 .hero-card-inner{width:100%;border-radius:16px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.15),0 8px 32px rgba(0,0,0,0.08)}
 .hero-card-inner img{display:block;width:100%;height:auto;border-radius:16px}
+.hero-card-inner video{display:block;width:100%;height:auto;aspect-ratio:1920/1448;border-radius:16px;background:#1a1a1a;cursor:pointer}
 #cover .hero-card-scene{width:150%;max-width:calc(100vw - var(--sidebar-w) - 64px);margin-left:50%;transform:translateX(-50%)}
 @media (max-width:1024px){#cover .hero-card-scene{max-width:calc(100vw - 48px)}}
 .scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
@@ -589,7 +590,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <div class="cover-subhead-wrap cover-in" style="animation-delay:.5s"><p class="cover-subhead-text">AI Receptionist picks up a business’s calls, understands what the caller needs, and routes them to the right person. I designed how admins set it up, shape it, and trust it.</p></div>
     <div class="cover-chips-wrap cover-in" style="animation-delay:.62s"><span class="cover-chip">Lead UX Designer</span><span class="cover-chip">Control Hub</span><span class="cover-chip">Calling Admin</span><span class="cover-chip">Agentic AI</span></div>
     <div class="cover-ctas-wrap cover-in" style="animation-delay:.72s"><a href="#overview" class="btn btn--primary">Read Case Study</a><a href="#start" class="btn btn--outline">See the Journey</a></div>
-    <div class="cover-in" style="animation-delay:.85s"><div class="hero-card-scene"><div class="hero-card-inner"><div class="ph" style="border-radius:16px;background-color:#FFFFFF"><span class="ph-title">Hero image</span><span class="ph-sub">AI Receptionist admin portal in Control Hub · 16:9</span></div></div></div></div>
+    <div class="cover-in" style="animation-delay:.85s"><div class="hero-card-scene"><div class="hero-card-inner"><video class="hero-video" src="hero.mp4" poster="hero.jpg" width="1920" height="1448" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: creating a scripted AI Receptionist in Control Hub, adding an intent, and previewing a call. Click to pause or play."></video></div></div></div>
   </div>
   <a href="#overview" class="scroll-indicator" aria-label="Scroll to overview"><span class="scroll-dot"></span><span class="scroll-label">scroll</span></a>
 </section>
@@ -1048,6 +1049,12 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   });
 })();
 (function(){
+  // Hero video: click to pause or play; no autoplay when the visitor prefers reduced motion
+  var heroVideo=document.querySelector('.hero-video');
+  if(heroVideo){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroVideo.removeAttribute('autoplay');heroVideo.pause();heroVideo.controls=true;}
+    else{heroVideo.addEventListener('click',function(){if(heroVideo.paused){heroVideo.play();}else{heroVideo.pause();}});}
+  }
   // Hero card tilts toward the cursor (fine pointers only, respects reduced motion)
   var card=document.querySelector('.hero-card-inner');
   if(!card) return;
