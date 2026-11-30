@@ -70,7 +70,7 @@ ul,ol{padding:0}
 .sidebar-nav a:hover{color:var(--color-text)}
 .sidebar-nav a.is-active{color:var(--color-accent);background:rgba(79,70,229,0.06);font-weight:600}
 .sidebar-nav .num{font-family:var(--font-mono);font-size:10px;margin-right:8px;opacity:0.7}
-.sidebar-nav a:has(.num){font-weight:500}
+.sidebar-nav a:has(.num:not(.num--sub)){font-weight:500}
 .sidebar-nav a{display:flex;align-items:baseline}
 .sidebar-nav .num{flex:none}
 .sidebar-footer{margin-top:auto;font-size:12px;color:var(--color-text-secondary)}
@@ -108,7 +108,7 @@ ul,ol{padding:0}
 @media (prefers-reduced-motion:reduce){.hero-card-inner{transform:none!important;transition:none}}
 .hero-card-inner{width:100%;border-radius:16px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.15),0 8px 32px rgba(0,0,0,0.08)}
 .hero-card-inner img{display:block;width:100%;height:auto;border-radius:16px}
-.hero-card-inner video{display:block;width:100%;height:auto;aspect-ratio:1920/1448;border-radius:16px;background:#1a1a1a;cursor:pointer}
+.hero-card-inner video{display:block;width:100%;height:auto;aspect-ratio:1920/1202;border-radius:16px;background:#1a1a1a;cursor:pointer}
 #cover .hero-card-scene{width:150%;max-width:calc(100vw - var(--sidebar-w) - 64px);margin-left:50%;transform:translateX(-50%)}
 @media (max-width:1024px){#cover .hero-card-scene{max-width:calc(100vw - 48px)}}
 .scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
@@ -551,6 +551,94 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 .to-top:hover{background:#4338CA}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 
+/* Start section: step blocks and screenshots */
+.start-video{margin:40px 0 0;max-width:1100px}
+.start-video video{display:block;width:100%;height:auto;aspect-ratio:1920/1448;border-radius:var(--radius-lg);background:#1a1a1a;border:1px solid var(--color-border)}
+.start-video figcaption,.shot-grid figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:10px;line-height:1.5}
+.start-step{margin-top:88px;padding-top:48px;border-top:1px solid var(--color-border)}
+.start-step-num{display:block;margin-bottom:10px;color:var(--color-accent)}
+.start-step-title{margin-bottom:8px}
+.start-step-text{max-width:720px}
+.start-step-text>*+*{margin-top:20px}
+.shot-grid{display:grid;gap:24px 16px;margin-top:36px;align-items:start}
+.shot-grid--2{grid-template-columns:1fr 1fr}
+.shot-grid--3{grid-template-columns:repeat(3,1fr)}
+.shot-grid figure{margin:0}
+.shot-grid a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--color-border);background:#1a1a1a}
+.shot-grid img{display:block;width:100%;height:auto}
+@media (max-width:900px){.shot-grid--2,.shot-grid--3{grid-template-columns:1fr}.start-step{margin-top:56px;padding-top:32px}}
+
+/* Rebuilt story sections */
+.part-head{margin-top:96px;padding-top:56px;border-top:2px solid var(--color-border)}
+.part-head .label{display:block;margin-bottom:10px;color:var(--color-accent)}
+.shot-grid--1{grid-template-columns:1fr}
+.shot-grid--narrow{max-width:720px}
+.start-step .h4{margin-bottom:8px}
+.cmp[hidden]{display:none}
+.cmp{margin-top:72px;border:1px solid var(--color-border);border-radius:12px;overflow:hidden;font-size:15px;line-height:1.5}
+.cmp-row{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:16px;padding:14px 20px;border-top:1px solid var(--color-border)}
+.cmp-row:first-child{border-top:0}
+.cmp-head{font-weight:600;background:rgba(0,0,0,.04)}
+@media (max-width:900px){.cmp-row{grid-template-columns:1fr;gap:4px}.part-head{margin-top:64px;padding-top:40px}}
+
+/* Testing figures (author's own artwork, shown as supplied) */
+.tf-figs{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:16px 0 32px}
+.tf-fig{display:block;height:auto;max-width:100%;box-sizing:content-box;padding:80px 0}
+.tf-fig--setup{width:700px;padding:160px 0}
+.tf-fig--findings{width:551px;padding:25px 0 17px}
+
+/* Fanned cards (pain points) */
+.hero-concept{margin:18px 0 0;text-align:center;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#374151}
+.hero-concept a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(55,65,81,.35);padding-bottom:2px}
+.hero-concept a:hover{color:var(--color-accent);border-bottom-color:currentColor}
+.decision-band{background:#F1EFF8;padding:96px 0}
+.decision{font-family:var(--font-primary)}
+.decision-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(82,70,239,0.12);color:#5246EF;font-size:14px;font-weight:500;line-height:1.3}
+.decision-title{font-family:var(--font-primary);font-size:20px;font-weight:600;line-height:1.3;color:#1A1A1A;margin:22px 0 10px}
+.decision-text{font-size:17px;line-height:1.65;color:#374151;margin:0;max-width:61.75%}
+@media (max-width:700px){.decision-band{padding:56px 0}.decision-text{font-size:16px;max-width:none}}
+.pfan{margin-top:190px;--pfan-accent:#5246EF}
+.pfan-stage{position:relative;height:760px;max-width:1072px;margin:0 auto}
+.pfan-card{position:absolute;left:50%;top:24px;width:420px;min-height:640px;margin-left:-210px;box-sizing:border-box;padding:28px 32px 36px;border-radius:28px;border:1px solid #D9D4F7;background:linear-gradient(165deg,#F3F1FE 0%,#E9E6FA 100%);box-shadow:0 18px 40px rgba(82,70,239,.10);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background .45s;cursor:pointer;transform-origin:50% 100%}
+.pfan-card[data-pos="0"]{transform:none;z-index:3;background:linear-gradient(165deg,#FBFAFF 0%,#F3F1FE 100%);box-shadow:0 28px 60px rgba(82,70,239,.18);cursor:default}
+.pfan-card[data-pos="-1"]{transform:translate(-300px,56px) rotate(-8deg);z-index:2}
+.pfan-card[data-pos="1"]{transform:translate(300px,56px) rotate(8deg);z-index:2}
+.pfan-art{position:relative;height:132px;margin-bottom:28px;background-image:linear-gradient(rgba(82,70,239,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(82,70,239,.16) 1px,transparent 1px);background-size:32px 26px;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.pfan-ring{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1px solid rgba(82,70,239,.35);opacity:0;transition:opacity .45s}
+.pfan-card[data-pos="0"] .pfan-ring{opacity:1}
+.pfan-num{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--pfan-accent);margin:0 0 10px}
+.pfan-title{font-size:24px;line-height:1.2;font-weight:700;color:#141414;margin:0 0 18px}
+.pfan-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pfan-list li{display:grid;gap:2px;font-size:15px;line-height:1.5;color:#33333B}
+.pfan-list strong{font-weight:600;color:#2A2A33}
+.pfan-nav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.pfan-dot{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;background:transparent;font:inherit;font-size:16px;color:#3A3A42;cursor:pointer;border-radius:22px}
+.pfan-dot-mark{width:10px;height:10px;border-radius:50%;background:#B9B3F2}
+.pfan-dot[aria-pressed="true"]{color:#141414;font-weight:600}
+.pfan-dot[aria-pressed="true"] .pfan-dot-mark{background:var(--pfan-accent)}
+.pfan-dot:focus-visible,.pfan-card:focus-visible{outline:2px solid var(--pfan-accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pfan-card,.pfan-ring{transition:none}}
+@media (max-width:1100px){
+  .pfan-stage{height:auto;display:grid;gap:20px;max-width:520px}
+  .pfan-card{position:static;width:auto;min-height:0;margin:0;cursor:default}
+  .pfan-card[data-pos]{transform:none}
+  .pfan-nav{display:none}
+}
+
+/* Single reference row */
+.references-section--row{padding:56px 0 56px;border-top:0}
+.ref-row{display:flex;align-items:baseline;gap:24px;padding:32px 0;border-top:1px solid #E0DCD6;border-bottom:1px solid #E0DCD6;text-decoration:none;color:#1A1A1A}
+.ref-row-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#374151;flex:none}
+.ref-row-title{flex:1 1 auto;min-width:0;font-size:17px;font-weight:500;line-height:1.4}
+.ref-row-source{font-weight:400;color:#374151}
+.ref-row-domain{font-family:var(--font-mono);font-size:13px;color:#4F46E5;flex:none;white-space:nowrap}
+.ref-row:hover .ref-row-title{text-decoration:underline;text-underline-offset:3px}
+.ref-row:focus-visible{outline:2px solid #4F46E5;outline-offset:4px}
+@media (max-width:760px){.ref-row{flex-direction:column;gap:10px}}
+
+/* Context figure in Phase 1 (author's own artwork, shown as supplied) */
+.ctx-fig{display:block;width:319px;max-width:100%;height:auto;box-sizing:content-box;padding:50px 0 120px}
+
 /* Footer links sit on the dark band: keep their original grey */
 .site-footer .footer-link{color:#6B7280}
 </style>
@@ -563,16 +651,14 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   <ul class="sidebar-nav" id="sidebar-nav">
     <li><a href="#overview"><span class="num">01</span>Overview</a></li>
     <li><a href="#role"><span class="num">02</span>My role</a></li>
-    <li><a href="#start"><span class="num">03</span>Start</a></li>
-    <li><a href="#process"><span class="num">04</span>Process</a></li>
-    <li><a href="#intents"><span class="num">·</span>Intents</a></li>
-    <li><a href="#transfer"><span class="num">·</span>Transfer by name</a></li>
-    <li><a href="#recording"><span class="num">·</span>Recording</a></li>
-    <li><a href="#transcripts"><span class="num">·</span>Call transcripts</a></li>
-    <li><a href="#integrations"><span class="num">·</span>Integrations</a></li>
-    <li><a href="#session"><span class="num">·</span>Session time limit</a></li>
-    <li><a href="#outcome"><span class="num">05</span>The Merge</a></li>
-    <li><a href="#reflection"><span class="num">06</span>Reflection</a></li>
+    <li><a href="#start"><span class="num">03</span>Phase 1</a></li>
+    <li><a href="#scripted"><span class="num num--sub">·</span>Scripted</a></li>
+    <li><a href="#autonomous"><span class="num num--sub">·</span>Autonomous</a></li>
+    <li><a href="#findings"><span class="num">04</span>What testing showed</a></li>
+    <li><a href="#iteration"><span class="num">05</span>Phase 2: Autonomous only</a></li>
+    <li><a href="#describe"><span class="num">06</span>Conversational receptionist</a></li>
+    <li><a href="#outcome"><span class="num">07</span>The merge</a></li>
+    <li><a href="#reflection"><span class="num">08</span>Reflection</a></li>
   </ul>
   <div class="sidebar-footer">
     <a href="#cover" class="sidebar-logo"><span style="display:inline-block;width:7px;height:7px;background:#4F46E5;border-radius:50%;margin-right:7px"></span>AI Receptionist<span class="sub">Case Study · 2025</span></a>
@@ -596,7 +682,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <div class="cover-subhead-wrap cover-in" style="animation-delay:.5s"><p class="cover-subhead-text">AI Receptionist picks up a business’s calls, understands what the caller needs, and routes them to the right person. I designed how admins set it up, shape it, and trust it.</p></div>
     <div class="cover-chips-wrap cover-in" style="animation-delay:.62s"><span class="cover-chip">Lead UX Designer</span><span class="cover-chip">Control Hub</span><span class="cover-chip">Calling Admin</span><span class="cover-chip">Agentic AI</span></div>
     <div class="cover-ctas-wrap cover-in" style="animation-delay:.72s"><a href="#overview" class="btn btn--primary">Read Case Study</a><a href="#start" class="btn btn--outline">See the Journey</a></div>
-    <div class="cover-in" style="animation-delay:.85s"><div class="hero-card-scene"><div class="hero-card-inner"><video class="hero-video" src="hero.mp4" poster="hero.jpg" width="1920" height="1448" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: creating a scripted AI Receptionist in Control Hub, adding an intent, and previewing a call. Click to pause or play."></video></div></div></div>
+    <div class="cover-in" style="animation-delay:.85s"><div class="hero-card-scene"><div class="hero-card-inner"><video class="hero-video" src="air-describe.mp4" poster="air-describe.jpg" width="1920" height="1202" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: creating an AI Receptionist by describing it in a prompt. Click to pause or play."></video></div></div><p class="hero-concept"><a href="#describe">Conversational Receptionist <span aria-hidden="true">↓</span></a></p></div>
   </div>
   <a href="#overview" class="scroll-indicator" aria-label="Scroll to overview"><span class="scroll-dot"></span><span class="scroll-label">scroll</span></a>
 </section>
@@ -614,13 +700,13 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
         </div>
         <div class="reveal" id="role" style="scroll-margin-top:100px;">
           <h4 class="h4" style="margin-bottom:14px;">My Role</h4>
-          <p class="body">I led UX for the AI Receptionist admin portal end to end, across seven parts of the setup journey. Each one answers a question an admin has to settle before they’ll let an AI talk to their customers.</p>
+          <p class="body">I led UX for the AI Receptionist admin portal end to end, from the first release through its merge into AI Agent Studio.</p>
           <ul class="ownership-list">
-            <li class="ownership-item"><span class="ownership-arrow">→</span>Start: guided setup and first test call</li>
-            <li class="ownership-item"><span class="ownership-arrow">→</span>Intents: what callers can ask for</li>
-            <li class="ownership-item"><span class="ownership-arrow">→</span>Transfer by name: reaching people in the directory</li>
-            <li class="ownership-item"><span class="ownership-arrow">→</span>Recording and call transcripts</li>
-            <li class="ownership-item"><span class="ownership-arrow">→</span>Integrations and session time limit</li>
+            <li class="ownership-item"><span class="ownership-arrow">→</span>Phase 1: scripted and autonomous receptionists</li>
+            <li class="ownership-item"><span class="ownership-arrow">→</span>Testing, and the decision to go autonomous only</li>
+            <li class="ownership-item"><span class="ownership-arrow">→</span>Phase 2: a six-step guided setup</li>
+            <li class="ownership-item"><span class="ownership-arrow">→</span>Concept: a conversational receptionist, created by describing it</li>
+            <li class="ownership-item"><span class="ownership-arrow">→</span>The merge into AI Agent Studio</li>
           </ul>
           <div class="meta-grid" style="margin-top:24px;">
             <span class="meta-key">Role</span><span class="meta-val">Lead UX Designer</span>
@@ -647,7 +733,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
             </ul></div>
             <div class="ba-col ba-col--after"><p class="ba-label ba-label--after">After</p><ul class="ba-list">
               <li class="ba-item">Callers say what they need, in their own words</li>
-              <li class="ba-item">Admins define intents and what each one does</li>
+              <li class="ba-item">Admins describe the job; templates and a knowledge base do the rest</li>
               <li class="ba-item">Transfers by spoken name, with clarification</li>
               <li class="ba-item">Recordings and transcripts for every session</li>
               <li class="ba-item">Clear limits and fallbacks, set by the admin</li>
@@ -671,318 +757,259 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   </div>
 </section>
 
-<!-- 02 START -->
+<!-- 03 PHASE 1 -->
 <section class="pillar-section pillar-section--bg" id="start">
   <div class="container">
-    <span class="tag tag--accent section-tag">03 — Start</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — check copy against shipped product</p>
-    <h2 class="h2" style="margin-bottom:8px;">From blank page to first call.</h2>
-    <h4 class="h4" style="margin-bottom:8px;color:var(--color-text-secondary);font-weight:500;">Guided setup</h4>
-    <div class="grid-asymmetric" style="margin-top:40px;">
-      <div class="pillar-text">
-        <div class="pillar-problem-callout"><span class="label">The problem it solved</span><p class="body">An empty AI configuration gives admins nothing to react to. They didn’t know where to begin, or whether the receptionist would sound right before customers heard it.</p></div>
-        <p class="body"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>A short guided start that asks only what’s needed to go live, fills in sensible defaults, and ends with a test call before anything reaches customers.</p>
-        <ul class="pillar-bullets">
-          <li class="pillar-bullet">Name, greeting, and voice set up front</li>
-          <li class="pillar-bullet">Business hours and language chosen in the same flow</li>
-          <li class="pillar-bullet">Assign a phone number when the admin is ready</li>
-          <li class="pillar-bullet">Test call before going live</li>
-        </ul>
-        <p class="pillar-tradeoff"><span class="label" style="color:#6B7280;">Trade-off →</span> Fewer choices up front meant moving advanced settings out of setup. Admins reach them later, once the basics work.</p>
+    <span class="tag tag--accent section-tag">03 — Phase 1</span>
+    <h2 class="h2" style="margin-bottom:20px;">Initial types of AI receptionists</h2>
+    <img class="ctx-fig reveal" src="img/the-context.svg" width="472" height="683" loading="lazy" alt="Scripted: Scripted AI Receptionists follow a set of clear rules and examples to make sure they always give the right answer. Example: automate specific tasks like appointment scheduling and cancellations. Autonomous: Autonomous AI Receptionists use large language models (LLMs) and goal-driven instructions to adapt dynamically, use knowledge bases, and execute actions. Example: answer general questions, take messages, and connect callers to the right team.">
+    <p class="body-lg section-intro" style="max-width:720px">Webex Calling started work on AI Receptionist in early 2025 with two types in the plan. A scripted receptionist follows responses the admin writes. An autonomous one generates its answers from guidelines and a knowledge base. Both begin with the same two-screen creation flow, and the second screen is the choice between them. The example throughout is a dental clinic that wants callers to book an appointment.</p>
+    <div class="shot-grid shot-grid--1 shot-grid--narrow">
+<figure class="reveal"><a href="img/air-s0-type.webp" target="_blank" rel="noopener"><img src="img/air-s0-type.webp" width="1600" height="1206" loading="lazy" alt="Create AI receptionist, step two: a choice between Autonomous and Scripted, each with a one-line description."></a><figcaption>The second screen of creation: Autonomous or Scripted.</figcaption></figure>
+</div>
+
+    <div class="part-head" id="scripted"><p class="label">Type one</p><h3 class="h3">Scripted: the admin writes every turn.</h3></div>
+    <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-scripted.jpg" width="1920" height="1448" style="aspect-ratio:1920/1448" aria-label="Screen recording: creating a scripted AI Receptionist, reviewing its script, adding a book appointment intent, and previewing a call."><source src="air-scripted.mp4" type="video/mp4"></video><figcaption>Scripted, start to preview call. 1 min 55 s.</figcaption></figure>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Scripted · 01</p>
+<h4 class="h4 start-step-title">A script that works on day one.</h4>
+<div class="start-step-text"><p class="body">A new scripted receptionist opens with seven starter intents and their responses already valid, so it can greet, help, say goodbye and hand a caller off from its first call. Intents, Entities, Responses and Default action sit together under Script. Default action decides where a call goes when the receptionist can’t help, with one setting for how many times it asks again first.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-s1-overview.webp" target="_blank" rel="noopener"><img src="img/air-s1-overview.webp" width="1600" height="1206" loading="lazy" alt="Receptionist overview with General settings, Script and Activity, and Publish and Preview buttons."></a><figcaption>Where creation lands: settings, Script, Activity.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s2-intents.webp" target="_blank" rel="noopener"><img src="img/air-s2-intents.webp" width="1600" height="1206" loading="lazy" alt="Script, Intents tab, listing seven starter intents, each marked Valid."></a><figcaption>Seven starter intents, already valid.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s3-default.webp" target="_blank" rel="noopener"><img src="img/air-s3-default.webp" width="1600" height="1206" loading="lazy" alt="Script, Default action tab: play a message and end the call, message to play, and retries before the default action set to 1."></a><figcaption>Default action, with one retry before it applies.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Scripted · 02</p>
+<h4 class="h4 start-step-title">One page to teach it something new.</h4>
+<div class="start-step-text"><p class="body">Add intent runs in the order an admin thinks: what it’s called, what callers say, what to collect, what to say back. The admin types one utterance and Generate variants writes the rest. When an utterance holds a value an entity recognizes, such as Monday or 3pm, that entity is linked and appears under Slot filling. Each slot’s question is a response the admin can add without leaving the page.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-s4-utterances.webp" target="_blank" rel="noopener"><img src="img/air-s4-utterances.webp" width="1600" height="1206" loading="lazy" alt="Add intent with eleven utterances; date and time values are highlighted and two entities are linked."></a><figcaption>Eleven utterances. Dates and times link their entities.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s5-slots.webp" target="_blank" rel="noopener"><img src="img/air-s5-slots.webp" width="1600" height="1206" loading="lazy" alt="Slot filling table with preferred_date and preferred_time, both required, one retry each, response not yet chosen."></a><figcaption>Each linked entity becomes a slot to fill.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s6-response.webp" target="_blank" rel="noopener"><img src="img/air-s6-response.webp" width="1600" height="1206" loading="lazy" alt="Add response dialog for voice: what the caller hears, timeout, timeout response, barge in."></a><figcaption>The slot’s question, written for voice.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Scripted · 03</p>
+<h4 class="h4 start-step-title">Heard before it’s live.</h4>
+<div class="start-step-text"><p class="body">Saving puts the new intent at the top of the list. Publishing without a preview isn’t blocked: the admin is asked once, with Preview first as the main action. The preview is a call with a live transcript, opened over the page the admin is on.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-s7-complete.webp" target="_blank" rel="noopener"><img src="img/air-s7-complete.webp" width="1600" height="1206" loading="lazy" alt="Completed intent: two required slots with their responses and Booking confirmation as the reply."></a><figcaption>The finished intent, readable top to bottom.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s8-publish.webp" target="_blank" rel="noopener"><img src="img/air-s8-publish.webp" width="1600" height="1206" loading="lazy" alt="Dialog: Publish before preview? with Publish anyway and Preview first."></a><figcaption>A prompt, not a gate.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s9-preview.webp" target="_blank" rel="noopener"><img src="img/air-s9-preview.webp" width="1600" height="1206" loading="lazy" alt="Preview call panel showing the receptionist’s greeting as a transcript, with Mute and End call."></a><figcaption>A preview call with a live transcript.</figcaption></figure>
+</div>
+</div>
+
+    <div class="part-head" id="autonomous"><p class="label">Type two</p><h3 class="h3">Autonomous: the admin describes the job.</h3></div>
+    <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-autonomous.jpg" width="1920" height="1448" style="aspect-ratio:1920/1448" aria-label="Screen recording: creating an autonomous AI Receptionist, applying a template, setting the default action, knowledge base and an intent, previewing and publishing."><source src="air-autonomous.mp4" type="video/mp4"></video><figcaption>Autonomous, start to published. 1 min 13 s.</figcaption></figure>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Autonomous · 01</p>
+<h4 class="h4 start-step-title">Start from a template.</h4>
+<div class="start-step-text"><p class="body">A new autonomous receptionist starts as a draft with one thing to do: select a template. The template fills in the goal, the welcome message and the guidelines, and the status changes to Ready to preview.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-a1-draft.webp" target="_blank" rel="noopener"><img src="img/air-a1-draft.webp" width="1600" height="1206" loading="lazy" alt="Draft receptionist overview with a Select template link beside Receptionist guidelines."></a><figcaption>A draft, with one clear next action.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a2-template.webp" target="_blank" rel="noopener"><img src="img/air-a2-template.webp" width="1600" height="1206" loading="lazy" alt="Select template dialog."></a><figcaption>Pick a template that matches the business.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a3-guidelines.webp" target="_blank" rel="noopener"><img src="img/air-a3-guidelines.webp" width="1600" height="1206" loading="lazy" alt="Receptionist guidelines filled from the template: identity, context, task, response guidelines."></a><figcaption>Guidelines written in plain language.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Autonomous · 02</p>
+<h4 class="h4 start-step-title">Give it an exit, knowledge, and intents.</h4>
+<div class="start-step-text"><p class="body">Default action is either play a message and end the call, or transfer to a user, a resource, an organization contact or a number. A knowledge base answers questions. An intent is a name, a description and where to transfer. There are no utterances to write.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-a4-default.webp" target="_blank" rel="noopener"><img src="img/air-a4-default.webp" width="1600" height="1206" loading="lazy" alt="Default action set to Transfer call, with contact types User, Resource, Organization contact and Number."></a><figcaption>Default action: where a call goes when it can’t help.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a5-kb.webp" target="_blank" rel="noopener"><img src="img/air-a5-kb.webp" width="1600" height="1206" loading="lazy" alt="Knowledge base selected, listing three sources."></a><figcaption>A knowledge base with three sources.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a6-intent.webp" target="_blank" rel="noopener"><img src="img/air-a6-intent.webp" width="1600" height="1206" loading="lazy" alt="Add intent: name, description, and a Transfer to contact."></a><figcaption>An intent is three fields.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 1 · Autonomous · 03</p>
+<h4 class="h4 start-step-title">Preview, then publish.</h4>
+<div class="start-step-text"><p class="body">The same prompt and the same preview call as scripted. Publishing applies later updates automatically, and Unpublish in the overflow menu stops the receptionist from taking calls.</p></div>
+<div class="shot-grid shot-grid--3">
+<figure class="reveal"><a href="img/air-a7-preview.webp" target="_blank" rel="noopener"><img src="img/air-a7-preview.webp" width="1600" height="1206" loading="lazy" alt="Preview call panel over the overview page, with the greeting transcribed."></a><figcaption>The same preview call.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a8-publish.webp" target="_blank" rel="noopener"><img src="img/air-a8-publish.webp" width="1600" height="1206" loading="lazy" alt="Publish AI Receptionist dialog explaining that future updates apply automatically."></a><figcaption>Publishing says what happens next.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a9-published.webp" target="_blank" rel="noopener"><img src="img/air-a9-published.webp" width="1600" height="1206" loading="lazy" alt="Overview with a Published status and the overflow menu open, showing Delete and Unpublish."></a><figcaption>Published. Unpublish sits in the overflow menu.</figcaption></figure>
+</div>
+</div>
+
+    <div class="cmp reveal" hidden role="table" aria-label="What it takes to add book an appointment in each type">
+      <div class="cmp-row cmp-head" role="row"><span role="columnheader">To add “book an appointment”</span><span role="columnheader">Scripted</span><span role="columnheader">Autonomous</span></div>
+      <div class="cmp-row" role="row"><span role="cell">What the admin writes</span><span role="cell">11 utterances, 2 slot questions, 1 confirmation</span><span role="cell">A name and a description</span></div>
+      <div class="cmp-row" role="row"><span role="cell">What the admin sets up first</span><span role="cell">Entities for date and time</span><span role="cell">Nothing</span></div>
+      <div class="cmp-row" role="row"><span role="cell">What happens next</span><span role="cell">A scripted confirmation</span><span role="cell">A transfer to a person or team</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FINDINGS -->
+<section class="pillar-section pillar-section--white" id="findings">
+  <div class="container">
+    <span class="tag tag--accent section-tag">04 — What testing showed</span>
+    <h2 class="h2" style="margin-bottom:20px;">Scripted asked too much of everyone.</h2>
+    <p class="body-lg section-intro" style="max-width:720px">Moderated testing compared the two types. The numbers pointed one way, and the problems described came from three directions.</p>
+    <div class="tf-figs reveal">
+      <img class="tf-fig tf-fig--setup" src="img/testing-setup.svg" width="1334" height="481" loading="lazy" alt="Testing setup. Method: moderated testing; the research team moderated all sessions and the design team helped with note-taking and follow-up questions. 2 partners: NexGen and Lumen, two primary Cisco partners sourcing IT services to SMB customers. 10 participants: 5 from each partner.">
+      <img class="tf-fig tf-fig--findings" src="img/testing-findings.svg" width="971" height="941" loading="lazy" alt="Testing findings. 1, Containment rate: 8 out of 10 participants report their scripted receptionist containment rate is below 30%, while autonomous receptionist containment is over 75%. 2, User experience: 9 out of 10 participants report frustration with traditional scripted IVR systems, while 2 out of 10 report frustration with autonomous receptionist. 3, Call abandonment rate: average 35% call abandonment rate before ever reaching a person under the scripted receptionist, while 6% for autonomous receptionist.">
+    </div>
+    <div class="pfan reveal" data-active="1">
+      <div class="pfan-stage">
+        <article class="pfan-card" data-i="0" aria-labelledby="pfan-h0">
+          <div class="pfan-art" aria-hidden="true"><span class="pfan-ring"></span></div>
+          <p class="pfan-num">01</p>
+          <h4 class="pfan-title" id="pfan-h0">Admins and maintenance</h4>
+          <ul class="pfan-list"><li><strong>High setup cost.</strong><span>Every request a caller might make needs its own intent, at least ten utterances, entities, a question for each slot and a reply.</span></li><li><strong>Brittle to change.</strong><span>New holiday hours or a renamed department means finding and editing each response and intent that mentions them.</span></li><li><strong>Endless phrasing.</strong><span>Admins have to guess every way a caller might say it: “pay my bill,” “invoice question,” “account balance.”</span></li></ul>
+        </article>
+        <article class="pfan-card" data-i="1" aria-labelledby="pfan-h1">
+          <div class="pfan-art" aria-hidden="true"><span class="pfan-ring"></span></div>
+          <p class="pfan-num">02</p>
+          <h4 class="pfan-title" id="pfan-h1">Callers</h4>
+          <ul class="pfan-list"><li><strong>One request at a time.</strong><span>“What are your hours, and can I speak to billing?” gets one answer. The second request is dropped.</span></li><li><strong>No room to change course.</strong><span>“Actually, not sales, connect me to support” breaks the script or repeats the prompt.</span></li><li><strong>Dead-end loops.</strong><span>A request slightly outside the script lands on “I didn’t catch that,” and the caller asks for a person.</span></li></ul>
+        </article>
+        <article class="pfan-card" data-i="2" aria-labelledby="pfan-h2">
+          <div class="pfan-art" aria-hidden="true"><span class="pfan-ring"></span></div>
+          <p class="pfan-num">03</p>
+          <h4 class="pfan-title" id="pfan-h2">Operations and scale</h4>
+          <ul class="pfan-list"><li><strong>Slow time to value.</strong><span>Teams design, test and debug dialogue before taking a live call, where an autonomous receptionist can start from documents the business already has.</span></li><li><strong>Hard to scale across locations.</strong><span>Each branch needs its own copy of the script, where an autonomous receptionist points to that location’s knowledge base.</span></li></ul>
+        </article>
       </div>
-      <div class="ph"><span class="ph-title">Start screen</span><span class="ph-sub">Guided setup flow · 16:9</span></div>
+      <div class="pfan-nav" role="group" aria-label="Choose which card is in front"><button type="button" class="pfan-dot" data-i="0" aria-pressed="false"><span class="pfan-dot-mark" aria-hidden="true"></span>Admins</button><button type="button" class="pfan-dot" data-i="1" aria-pressed="false"><span class="pfan-dot-mark" aria-hidden="true"></span>Callers</button><button type="button" class="pfan-dot" data-i="2" aria-pressed="false"><span class="pfan-dot-mark" aria-hidden="true"></span>Operations</button></div>
     </div>
   </div>
 </section>
 
-<!-- 03 PROCESS -->
-<section class="section section--dark" id="process">
+<!-- 04 DECISION BAND -->
+<section class="decision-band" aria-label="The decision">
   <div class="container">
-    <span class="tag tag--gray section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.12)">04 — Process</span>
-    <h2 class="h2" style="margin-bottom:20px;">Six decisions behind every call.</h2>
-    <p class="body-lg section-intro">Once the receptionist is live, admins shape how it behaves. Each part of the process answers one question they have to settle before trusting an AI with their callers.</p>
-    <div class="phase-stepper" style="margin-top:40px;">
-      <div class="phase-step"><p class="phase-number">Process 01</p><p class="phase-name">Intents</p><ul class="phase-pts"><li class="phase-pt">What can callers ask for?</li></ul></div>
-      <div class="phase-step"><p class="phase-number">Process 02</p><p class="phase-name">Transfer by name</p><ul class="phase-pts"><li class="phase-pt">Who can callers reach?</li></ul></div>
-      <div class="phase-step"><p class="phase-number">Process 03</p><p class="phase-name">Recording</p><ul class="phase-pts"><li class="phase-pt">What gets kept, with consent?</li></ul></div>
-      <div class="phase-step"><p class="phase-number">Process 04</p><p class="phase-name">Call transcripts</p><ul class="phase-pts"><li class="phase-pt">What did the AI hear and do?</li></ul></div>
-      <div class="phase-step"><p class="phase-number">Process 05</p><p class="phase-name">Integrations</p><ul class="phase-pts"><li class="phase-pt">What can it do beyond routing?</li></ul></div>
-      <div class="phase-step"><p class="phase-number">Process 06</p><p class="phase-name">Session time limit</p><ul class="phase-pts"><li class="phase-pt">How does a call end well?</li></ul></div>
+    <div class="decision reveal">
+      <span class="decision-pill">The Decision</span>
+      <h3 class="decision-title">Autonomous-only</h3>
+      <p class="decision-text">Admins no longer spend weeks building scripts and training intents: they can launch in minutes from ready-made templates, and callers get a natural conversation from day one.</p>
     </div>
   </div>
 </section>
 
-<!-- 03 INTENTS -->
-<section class="pillar-section pillar-section--white" id="intents">
+<!-- 05 PHASE 2 -->
+<section class="pillar-section pillar-section--bg" id="iteration">
   <div class="container">
-    <span class="tag tag--accent section-tag">Process 01 — Intents</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — replace sample intents with real examples</p>
-    <h2 class="h2" style="margin-bottom:8px;">Teaching it what callers want.</h2>
-    <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Intent configuration</h4>
-    <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">Admins think in outcomes (“send billing questions to accounts”), not in models and prompts. The setup had to speak their language.</p></div>
-    <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Each intent is a plain-language pairing: what the caller might want, a few example phrases, and what the receptionist should do about it.</p>
-    <div class="intent-wrap reveal">
-      <table class="intent-table">
-        <thead><tr><th>Intent</th><th>Caller might say</th><th>Then</th></tr></thead>
-        <tbody>
-          <tr><td>Billing question</td><td>“I have a question about my invoice.”</td><td><span class="intent-action">Transfer to Accounts</span></td></tr>
-          <tr><td>Opening hours</td><td>“Are you open on Saturday?”</td><td><span class="intent-action">Answer directly</span></td></tr>
-          <tr><td>Book an appointment</td><td>“Can I come in next week?”</td><td><span class="intent-action">Use integration</span></td></tr>
-          <tr><td>Speak to someone</td><td>“Can I talk to Maria?”</td><td><span class="intent-action">Transfer by name</span></td></tr>
-          <tr><td>Anything else</td><td>Not matched to an intent</td><td><span class="intent-action">Fallback transfer</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="pillar-tradeoff" style="max-width:640px;"><span class="label" style="color:#6B7280;">Trade-off →</span> A fallback is always required. Admins can’t save an intent list that leaves a caller with nowhere to go.</p>
-    <div class="pair-row">
-      <figure class="reveal"><div class="ph ph--sm"><span class="ph-title">Intent list</span><span class="ph-sub">Screenshot</span></div><figcaption>All intents and their actions on one page.</figcaption></figure>
-      <figure class="reveal"><div class="ph ph--sm"><span class="ph-title">Edit intent</span><span class="ph-sub">Screenshot</span></div><figcaption>Example phrases and the action, side by side.</figcaption></figure>
-    </div>
+    <span class="tag tag--accent section-tag">05 — Phase 2</span>
+    <h2 class="h2" style="margin-bottom:20px;">Autonomous only, set up in six steps.</h2>
+    <p class="body-lg section-intro" style="max-width:720px">With one type left, the choice screen went away. Creation became a guided flow that ends with a receptionist ready for its first call.</p>
+    <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-iteration.jpg" width="1920" height="1204" style="aspect-ratio:1920/1204" aria-label="Screen recording of the shipped product: the six-step creation flow, the overview, adding an intent and turning on Transfer by name."><source src="air-iteration.mp4" type="video/mp4"></video><figcaption>The iterated product, from Create to Transfer by name. 2 min 13 s.</figcaption></figure>
+    <div class="start-step">
+<p class="label start-step-num">Phase 2 · 01</p>
+<h4 class="h4 start-step-title">Six steps, one decision each.</h4>
+<div class="start-step-text"><p class="body">General settings, Receptionist guidelines, Knowledge base, Default action, Session limit, Review. Each step asks for one kind of decision, and Next stays off until the required fields are filled.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-i1-general.webp" target="_blank" rel="noopener"><img src="img/air-i1-general.webp" width="1600" height="1004" loading="lazy" alt="Create AI receptionist, step one of six: location, name, number, AI engine, language and voice."></a><figcaption>Step one: what a phone line needs.</figcaption></figure>
+<figure class="reveal"><a href="img/air-i4-default.webp" target="_blank" rel="noopener"><img src="img/air-i4-default.webp" width="1600" height="1004" loading="lazy" alt="Step four: Default action with Play a message and end the call, and default or custom message."></a><figcaption>Step four: the default action.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 2 · 02</p>
+<h4 class="h4 start-step-title">Templates carry the expertise.</h4>
+<div class="start-step-text"><p class="body">Apply template offers eleven business types, from restaurant to healthcare clinic. It fills in the goal, the welcome message and the guidelines, and a notice reminds the admin to replace the placeholder text. The AI transparency message is on by default, so callers are told they are speaking with an AI.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-i2-templates.webp" target="_blank" rel="noopener"><img src="img/air-i2-templates.webp" width="1600" height="1004" loading="lazy" alt="Receptionist guidelines step with the Apply template menu open, listing business types."></a><figcaption>Eleven templates by business type.</figcaption></figure>
+<figure class="reveal"><a href="img/air-i3-goal.webp" target="_blank" rel="noopener"><img src="img/air-i3-goal.webp" width="1600" height="1004" loading="lazy" alt="Guidelines step after applying the Healthcare Clinic template, with the goal filled and AI transparency on."></a><figcaption>A filled goal, and a disclosure to callers.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 2 · 03</p>
+<h4 class="h4 start-step-title">A clear next move.</h4>
+<div class="start-step-text"><p class="body">The last screen confirms the receptionist exists and offers three next steps: add an intent, set up the knowledge base, manage tools. The overview then lists every setting in one column with its current value, and one toggle turns the receptionist on.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-i5-created.webp" target="_blank" rel="noopener"><img src="img/air-i5-created.webp" width="1600" height="1004" loading="lazy" alt="Success screen: AI Receptionist created, with three cards for Add intent, Set up knowledge base and Manage tools."></a><figcaption>Created, with three ways to continue.</figcaption></figure>
+<figure class="reveal"><a href="img/air-i6-overview.webp" target="_blank" rel="noopener"><img src="img/air-i6-overview.webp" width="1600" height="1004" loading="lazy" alt="Overview listing guidelines, knowledge base, preview sessions, intents, integrations, transfer by name, default action, session limit, recording policy and call summary."></a><figcaption>Every setting and its current value, in one column.</figcaption></figure>
+</div>
+</div>
+    <div class="start-step">
+<p class="label start-step-num">Phase 2 · 04</p>
+<h4 class="h4 start-step-title">Routing without scripting.</h4>
+<div class="start-step-text"><p class="body">An intent is a name, a description and a destination, up to nine per receptionist. Transfer by name lets a caller ask for a person directly, and include and exclude lists set who can be reached.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-i7-intent.webp" target="_blank" rel="noopener"><img src="img/air-i7-intent.webp" width="1600" height="1004" loading="lazy" alt="Add intent form: name, description, Transfer to a user, and a list of configured intents."></a><figcaption>An intent: name, description, destination.</figcaption></figure>
+<figure class="reveal"><a href="img/air-i8-tbn.webp" target="_blank" rel="noopener"><img src="img/air-i8-tbn.webp" width="1600" height="1004" loading="lazy" alt="Transfer by name turned on, with an include list for the organization and an exclude list."></a><figcaption>Transfer by name, with include and exclude lists.</figcaption></figure>
+</div>
+</div>
   </div>
 </section>
 
-<!-- 04 TRANSFER BY NAME -->
-<section class="pillar-section pillar-section--dark" id="transfer">
+<!-- 06 PHASE 3 -->
+<section class="pillar-section pillar-section--white" id="describe">
   <div class="container">
-    <span class="tag tag--gray section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.12)">Process 02 — Transfer by name</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — confirm directory rules</p>
-    <h2 class="h2" style="margin-bottom:8px;">“Can I speak to Alex?”</h2>
-    <h4 class="h4" style="color:rgba(255,255,255,0.7);margin-bottom:8px;">Directory transfers</h4>
-    <div style="background:rgba(79,70,229,0.15);border-left:2px solid #6366F1;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;max-width:640px;">
-      <span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The problem it solved</span>
-      <p class="body" style="color:rgba(255,255,255,0.8);">Callers know names, not extensions. But names repeat, sound alike, and some people shouldn’t be reachable from the front line at all.</p>
-    </div>
-    <p class="body" style="max-width:640px;color:rgba(255,255,255,0.65);"><span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The design decision</span>Let admins choose who can be reached by name, and have the receptionist ask a short clarifying question whenever a name matches more than one person.</p>
-    <div class="delegate-grid">
-      <div>
-        <p class="delegate-col-label">What admins control</p>
-        <ul class="delegate-list">
-          <li class="delegate-item">Which users and groups are reachable</li>
-          <li class="delegate-item">People excluded from transfers</li>
-          <li class="delegate-item">How to tell matching names apart</li>
-          <li class="delegate-item">Where the call goes if no one answers</li>
-        </ul>
-      </div>
-      <div>
-        <p class="delegate-col-label">In the conversation</p>
-        <div class="convo">
-          <p class="bubble bubble--caller"><span class="bubble-who">Caller</span>Can I speak to Alex Chen?</p>
-          <p class="bubble bubble--ai"><span class="bubble-who">Receptionist</span>I have two people named Alex Chen. Is that Alex in Sales, or Alex in Finance?</p>
-          <p class="bubble bubble--caller"><span class="bubble-who">Caller</span>Sales, please.</p>
-          <p class="bubble bubble--sys">Transferring to Alex Chen · Sales</p>
-        </div>
-      </div>
-      <div>
-        <p class="delegate-col-label">The philosophy</p>
-        <p class="delegate-aviation">A human receptionist would ask. So should the AI. One short question beats a confident wrong transfer.</p>
-        <div class="delegate-edge-box">
-          <p class="delegate-edge-q">What if the name isn’t found?</p>
-          <p class="delegate-edge-a">The receptionist says so plainly and offers the fallback, instead of guessing.</p>
-          <p class="delegate-edge-q">What about executives?</p>
-          <p class="delegate-edge-a">Admins can keep anyone off the list, so private lines stay private.</p>
-        </div>
-      </div>
-    </div>
-    <div class="ph reveal" style="margin-top:56px;"><span class="ph-title">Transfer by name settings</span><span class="ph-sub">Screenshot · 16:9</span></div>
+    <span class="tag tag--accent section-tag">06 — Phase 3</span>
+    <h2 class="h2" style="margin-bottom:20px;">Create by describing.</h2>
+    <p class="body-lg section-intro" style="max-width:720px">To push the agentic experience further, I turned setup into a dialog. The admin describes the receptionist they want, by typing or by voice, and the system asks only for what it still needs.</p>
+    <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-describe.jpg" width="1920" height="1202" style="aspect-ratio:1920/1202" aria-label="Screen recording: describing a receptionist in a prompt, choosing a business type, filling a short inline form, and landing on the overview."><source src="air-describe.mp4" type="video/mp4"></video><figcaption>From one sentence to a configured receptionist. 43 s.</figcaption></figure>
+    <div class="start-step">
+<p class="label start-step-num">Phase 3</p>
+<h4 class="h4 start-step-title">A conversation in place of a form.</h4>
+<div class="start-step-text"><p class="body">Three ways in: describe it, start from a template, or build it manually. After the description, one follow-up question narrows the business type. A short form inside the conversation collects the three things the system can’t infer: name, location and phone number. The result is the same overview as before, with Default action, Intents, Integrations and Transfer by name grouped under Actions.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-d1-prompt.webp" target="_blank" rel="noopener"><img src="img/air-d1-prompt.webp" width="1600" height="1002" loading="lazy" alt="Create an AI Receptionist: a prompt box to describe it, with a Build manually button below."></a><figcaption>Describe it, or build manually.</figcaption></figure>
+<figure class="reveal"><a href="img/air-d2-industry.webp" target="_blank" rel="noopener"><img src="img/air-d2-industry.webp" width="1600" height="1002" loading="lazy" alt="Follow-up question: what would you like your AI receptionist to help with, with a list of business types."></a><figcaption>One follow-up question.</figcaption></figure>
+<figure class="reveal"><a href="img/air-d3-form.webp" target="_blank" rel="noopener"><img src="img/air-d3-form.webp" width="1600" height="1002" loading="lazy" alt="Inline form in the conversation asking for name, location and phone number."></a><figcaption>Only what can’t be inferred.</figcaption></figure>
+<figure class="reveal"><a href="img/air-d4-overview.webp" target="_blank" rel="noopener"><img src="img/air-d4-overview.webp" width="1600" height="1002" loading="lazy" alt="Receptionist overview with General settings and an Actions card grouping default action, intents, integrations and transfer by name."></a><figcaption>The same overview, with Actions grouped.</figcaption></figure>
+</div>
+</div>
   </div>
 </section>
 
-<!-- 05 RECORDING -->
-<section class="pillar-section pillar-section--bg" id="recording">
+<!-- 07 PHASE 4 -->
+<section id="outcome" class="pillar-section pillar-section--bg">
   <div class="container">
-    <span class="tag tag--accent section-tag">Process 03 — Recording</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — confirm compliance wording</p>
-    <h2 class="h2" style="margin-bottom:8px;">Recording, with consent built in.</h2>
-    <h4 class="h4" style="margin-bottom:8px;color:var(--color-text-secondary);font-weight:500;">Call recording</h4>
-    <div class="grid-asymmetric" style="margin-top:40px;">
-      <div class="ph"><span class="ph-title">Recording settings</span><span class="ph-sub">Screenshot · 16:9</span></div>
-      <div class="pillar-text">
-        <div class="pillar-problem-callout"><span class="label">The problem it solved</span><p class="body">Admins need recordings to check the AI’s work, but recording rules vary by region and by company policy. A single toggle hid too much.</p></div>
-        <p class="body"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Pair the recording setting with the announcement callers hear, so turning one on means deciding the other.</p>
-        <ul class="pillar-bullets">
-          <li class="pillar-bullet">Recording on or off per receptionist</li>
-          <li class="pillar-bullet">Announcement played at the start of the call</li>
-          <li class="pillar-bullet">Recordings linked from each session</li>
-        </ul>
-        <p class="pillar-tradeoff"><span class="label" style="color:#6B7280;">Trade-off →</span> An extra step for admins in exchange for fewer compliance surprises later.</p>
-      </div>
+    <span class="tag tag--accent section-tag">07 — The merge</span>
+    <h2 class="h2" style="margin-bottom:20px;">One type of agent in AI Agent Studio.</h2>
+    <p class="body-lg section-intro" style="max-width:720px">AI Receptionist is merging into Webex AI Agent Studio, where it becomes one type of AI agent alongside the others. I worked with the Studio team on how a lightweight receptionist fits a platform built for contact center agents. The conversational receptionist concept carried over too: the Studio team adopted its structure as the entry point for creating agents of every type.</p>
+    <div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-m1-agents.webp" target="_blank" rel="noopener"><img src="img/air-m1-agents.webp" width="1600" height="1034" loading="lazy" alt="AI Agent Studio agent list, filtered by type: AI receptionist, CX concierge, CX specialist, Personal agent, Scripted agent."></a><figcaption>AI receptionist as one agent type among five.</figcaption></figure>
+<figure class="reveal"><a href="img/air-m2-overview.webp" target="_blank" rel="noopener"><img src="img/air-m2-overview.webp" width="1600" height="1034" loading="lazy" alt="An AI receptionist inside AI Agent Studio, with Configure, Deploy and Monitor sections and an overview of its capabilities."></a><figcaption>A receptionist inside the Studio structure.</figcaption></figure>
+</div>
+    <div class="start-step-text" style="margin-top:36px">
+      <ul class="pillar-bullets">
+        <li class="pillar-bullet">Receptionists are listed and filtered next to the other agent types</li>
+        <li class="pillar-bullet">The settings that came from Calling, such as recording policy and call summary, keep their place inside the Studio’s Configure section</li>
+        <li class="pillar-bullet">Knowledge, actions and guardrails are shared with every other agent type</li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<!-- 06 CALL TRANSCRIPTS -->
-<section class="pillar-section pillar-section--white" id="transcripts">
-  <div class="container">
-    <span class="tag tag--accent section-tag">Process 04 — Call transcripts</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — replace sample transcript</p>
-    <h2 class="h2" style="margin-bottom:8px;">Seeing what the AI heard.</h2>
-    <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Session transcripts</h4>
-    <div class="grid-2" style="gap:56px;align-items:start;">
-      <div class="pillar-text">
-        <div class="pillar-problem-callout"><span class="label">The problem it solved</span><p class="body">When a call went wrong, admins couldn’t tell why. Was it the caller, the intent, or the setup? Without evidence, trust in the AI stalled.</p></div>
-        <p class="body"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Show each session as a readable conversation, with the receptionist’s decisions marked inline, so admins can trace a call from greeting to outcome.</p>
-        <ul class="pillar-bullets">
-          <li class="pillar-bullet">Turn-by-turn transcript with timestamps</li>
-          <li class="pillar-bullet">Matched intent and action shown in place</li>
-          <li class="pillar-bullet">Outcome at the top: transferred, answered, or ended</li>
-        </ul>
-        <p class="pillar-tradeoff"><span class="label" style="color:#6B7280;">Why it matters →</span> Transcripts turn “the AI got it wrong” into a specific intent an admin can fix.</p>
-      </div>
-      <div class="transcript reveal">
-        <div class="transcript-head"><span class="transcript-title">Session · Main line</span><span class="transcript-meta"><span class="tag tag--accent">Transferred</span><span class="tag tag--gray">2m 14s</span></span></div>
-        <div class="transcript-line"><span class="t-time">00:00</span><span class="t-who t-who--ai">Receptionist</span><span class="t-text">Thanks for calling. How can I help?</span></div>
-        <div class="transcript-line"><span class="t-time">00:04</span><span class="t-who">Caller</span><span class="t-text">Hi, I think I was charged twice this month.</span></div>
-        <div class="transcript-line t-event"><span class="t-time">00:06</span><span class="t-who t-who--ai">Intent</span><span class="t-text">Billing question matched</span></div>
-        <div class="transcript-line"><span class="t-time">00:07</span><span class="t-who t-who--ai">Receptionist</span><span class="t-text">I’ll connect you with our accounts team.</span></div>
-        <div class="transcript-line t-event"><span class="t-time">00:09</span><span class="t-who t-who--ai">Action</span><span class="t-text">Transfer to Accounts</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 INTEGRATIONS -->
-<section class="pillar-section pillar-section--dark" id="integrations">
-  <div class="container">
-    <span class="tag tag--gray section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.12)">Process 05 — Integrations</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — replace with actual integration types</p>
-    <h2 class="h2" style="margin-bottom:8px;">Doing more than routing.</h2>
-    <h4 class="h4" style="color:rgba(255,255,255,0.7);margin-bottom:8px;">Connected systems</h4>
-    <div style="background:rgba(79,70,229,0.15);border-left:2px solid #6366F1;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;max-width:640px;">
-      <span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The problem it solved</span>
-      <p class="body" style="color:rgba(255,255,255,0.8);">Many calls are simple tasks, like booking a time or checking a status, that still ended in a transfer because the receptionist couldn’t reach the business’s systems.</p>
-    </div>
-    <p class="body" style="max-width:640px;color:rgba(255,255,255,0.65);"><span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The design decision</span>Make integrations something an intent can use, so admins connect a system once and then choose which caller requests it handles.</p>
-    <div class="integ-grid">
-      <div class="integ-card reveal"><p class="integ-kind">Scheduling</p><p class="integ-title">Book appointments</p><p class="integ-body">Check availability and book a time while the caller is still on the line.</p></div>
-      <div class="integ-card reveal"><p class="integ-kind">Knowledge</p><p class="integ-title">Answer common questions</p><p class="integ-body">Use the business’s own information for hours, locations, and policies.</p></div>
-      <div class="integ-card reveal"><p class="integ-kind">Records</p><p class="integ-title">Look up details</p><p class="integ-body">Pull an order or account status so the caller doesn’t need a person.</p></div>
-    </div>
-    <div class="ph reveal" style="margin-top:56px;"><span class="ph-title">Integrations page</span><span class="ph-sub">Screenshot · 16:9</span></div>
-  </div>
-</section>
-
-<!-- 08 SESSION TIME LIMIT -->
-<section class="pillar-section pillar-section--bg" id="session">
-  <div class="container">
-    <span class="tag tag--accent section-tag">Process 06 — Session time limit</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — confirm limits and defaults</p>
-    <h2 class="h2" style="margin-bottom:8px;">Ending a call well.</h2>
-    <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Session time limit</h4>
-    <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">An AI conversation can loop, or a caller can stay on indefinitely. Without a limit, costs and lines tie up. With a hard cutoff, callers get dropped mid-sentence.</p></div>
-    <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Let admins set a maximum session length, warn the caller before it’s reached, and always hand off to a fallback instead of hanging up.</p>
-    <div class="session-bar reveal" role="img" aria-label="A session runs normally, then a warning is played, then the call is handed to the fallback"></div>
-    <div class="session-marks">
-      <div class="session-mark"><strong>Conversation</strong><span>The receptionist handles the call as usual.</span></div>
-      <div class="session-mark"><strong>Warning</strong><span>The caller hears that time is nearly up.</span></div>
-      <div class="session-mark"><strong>Handoff</strong><span>Transfer to the fallback.</span></div>
-    </div>
-    <p class="pillar-tradeoff" style="max-width:640px;"><span class="label" style="color:#6B7280;">Trade-off →</span> A limit protects the business, the warning and handoff protect the caller. Neither works without the other.</p>
-    <div class="ph reveal" style="margin-top:40px;"><span class="ph-title">Session time limit settings</span><span class="ph-sub">Screenshot · 16:9</span></div>
-  </div>
-</section>
-
-<!-- Principles -->
-<section class="section ai-principles-bg">
-  <div class="container">
-    <span class="tag tag--accent section-tag">Design Principles</span>
-    <h2 class="h2" style="margin-bottom:48px;">How I thought about putting AI on the front line.</h2>
-    <div class="principle-block reveal"><p class="principle-num">01</p><div><h4 class="h4 principle-title">Speak the admin’s language</h4><p class="principle-body">Intents, actions, and fallbacks are described as business outcomes, not model settings.</p></div></div>
-    <div class="principle-block reveal"><p class="principle-num">02</p><div><h4 class="h4 principle-title">Every path has an exit</h4><p class="principle-body">Unmatched intents, unknown names, and long sessions all end in a fallback a person controls.</p></div></div>
-    <div class="principle-block reveal"><p class="principle-num">03</p><div><h4 class="h4 principle-title">Ask instead of guess</h4><p class="principle-body">When the receptionist isn’t sure, it asks one short question, the way a human receptionist would.</p></div></div>
-    <div class="principle-block reveal"><p class="principle-num">04</p><div><h4 class="h4 principle-title">Show the evidence</h4><p class="principle-body">Recordings and transcripts let admins see exactly what happened, so trust is earned call by call.</p></div></div>
-  </div>
-</section>
-
-<!-- 09 OUTCOME -->
-<section id="outcome" class="section">
-  <div class="container">
-    <div class="section-intro-block">
-      <span class="tag tag--accent section-tag">05 — The Merge</span>
-      <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — update status and add results</p>
-      <h2 class="h2" style="margin-bottom:16px;">From standalone portal to AI Agent Studio.</h2>
-      <p class="body-lg">AI Receptionist is joining Webex AI Agent Studio, so admins can build and manage it alongside other Webex AI agents.</p>
-    </div>
-    <div class="split-screen">
-      <div class="chat-wrap reveal" style="margin:0;max-width:none;">
-        <div class="chat-window">
-          <div class="chat-topbar"><span class="chat-dot chat-dot--r"></span><span class="chat-dot chat-dot--y"></span><span class="chat-dot chat-dot--g"></span><span class="chat-topbar-title">Control Hub — AI Receptionist</span></div>
-          <div class="ph"><span class="ph-title">Final admin portal</span><span class="ph-sub">Screenshot · 16:9</span></div>
-          <p class="window-note">Add a line on how you validated the design, for example walkthroughs with admins or early-customer feedback.</p>
-        </div>
-      </div>
-      <div class="agent-view reveal">
-        <p class="agent-view-label">Status — AI Receptionist</p>
-        <div class="agent-case-row"><span class="agent-case-key">Start</span><span class="agent-case-val"><span class="dot-live">●</span> Live</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Intents</span><span class="agent-case-val"><span class="dot-live">●</span> Live</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Transfer by name</span><span class="agent-case-val"><span class="dot-live">●</span> Live</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Recording</span><span class="agent-case-val"><span class="dot-live">●</span> Live</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Call transcripts</span><span class="agent-case-val"><span class="dot-live">●</span> Live</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Integrations</span><span class="agent-case-val">Update</span></div>
-        <div class="agent-case-row"><span class="agent-case-key">Session time limit</span><span class="agent-case-val">Update</span></div>
-        <div class="agent-ai-summary"><p class="agent-ai-label">What’s next</p><p class="agent-ai-text">AI Receptionist is moving into Webex AI Agent Studio, so the same agent can be built and managed alongside other Webex AI agents.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Before → After (dark) -->
-<section class="section--dark sub-section">
-  <div class="container">
-    <h3 class="h3" style="color:#FFFFFF;margin-bottom:0;">Before → After</h3>
-    <div>
-      <div class="metric-block reveal"><div class="metric-before"><p class="metric-num-before">Press 1</p><p class="metric-label-before">How callers navigate</p></div><div class="metric-arrow">→</div><div class="metric-after"><p class="metric-num-after">Just say it</p><p class="metric-label-after">Natural language, matched to intents</p></div></div>
-      <div class="metric-block reveal"><div class="metric-before"><p class="metric-num-before">Ext. 4021</p><p class="metric-label-before">How callers reach people</p></div><div class="metric-arrow">→</div><div class="metric-after"><p class="metric-num-after">“Alex in Sales”</p><p class="metric-label-after">Transfer by name, with clarification</p></div></div>
-      <div class="metric-block reveal"><div class="metric-before"><p class="metric-num-before">Black box</p><p class="metric-label-before">What admins can see</p></div><div class="metric-arrow">→</div><div class="metric-after"><p class="metric-num-after">Transcripts</p><p class="metric-label-after">Every session, with intents and actions marked</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Human impact -->
-<section class="section" style="background:#FFFFFF;">
-  <div class="container">
-    <h3 class="h3" style="margin-bottom:0;">Human impact.</h3>
-    <div class="impact-grid">
-      <div class="impact-card reveal"><p class="impact-role">Callers</p><h4 class="h4" style="margin-bottom:12px;">Heard, not menu’d</h4><p class="body">They say what they need and get to the right place, at any hour.</p></div>
-      <div class="impact-card reveal"><p class="impact-role">Admins</p><h4 class="h4" style="margin-bottom:12px;">In control of the AI</h4><p class="body">They decide what it handles, who it can reach, and what happens at every edge.</p></div>
-      <div class="impact-card reveal"><p class="impact-role">Front-line Teams</p><h4 class="h4" style="margin-bottom:12px;">Fewer misdirected calls</h4><p class="body">Calls arrive with the right person, and simple requests never need a transfer.</p></div>
-    </div>
-    <p class="nda">To comply with my non-disclosure agreement, I’ve omitted research data, internal roadmap details, and screens containing confidential information from this case study.</p>
+    <p class="nda">To comply with my non-disclosure agreement, I’ve omitted internal roadmap details and screens containing confidential information from this case study.</p>
   </div>
 </section>
 
 <!-- 10 REFLECTION -->
 <section class="section" id="reflection">
   <div class="container">
-    <span class="tag tag--accent section-tag">06 — Reflection</span>
-    <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — replace with your own reflections</p>
+    <span class="tag tag--accent section-tag">08 — Reflection</span>
     <div class="grid-2" style="gap:80px;">
       <div>
         <h3 class="h3" style="margin-bottom:40px;">What I’d do differently.</h3>
         <ol class="differently-list">
-          <li class="differently-item reveal"><span class="differently-num">01</span><div><p class="differently-title">Design transcripts first</p><p class="differently-body">Admins’ trust came from seeing real calls. Starting there would have shaped every other setting sooner.</p></div></li>
-          <li class="differently-item reveal"><span class="differently-num">02</span><div><p class="differently-title">Test with real call recordings</p><p class="differently-body">Messy, real phrasing would have stress-tested intents and name matching earlier than scripted examples did.</p></div></li>
+          <li class="differently-item reveal"><span class="differently-num">01</span><div><p class="differently-title">Test before building both types</p><p class="differently-body">Scripted and autonomous were both designed in full before testing showed that scripted asked too much. Putting early prototypes of each in front of partners would have reached that decision sooner.</p></div></li>
+          <li class="differently-item reveal"><span class="differently-num">02</span><div><p class="differently-title">Explore the conversational idea earlier</p><p class="differently-body">Creating a receptionist by describing it came after the guided setup. Explored first, it could have shaped that setup instead of following it.</p></div></li>
           <li class="differently-item reveal"><span class="differently-num">03</span><div><p class="differently-title">Plan for Agent Studio from day one</p><p class="differently-body">Knowing the receptionist would join AI Agent Studio would have aligned patterns across both earlier.</p></div></li>
         </ol>
       </div>
       <div>
         <h3 class="h3" style="margin-bottom:40px;">Key learnings.</h3>
-        <div class="learning-block reveal"><p class="learning-num">Learning 01</p><p class="learning-title">Fallbacks are the product</p><p class="learning-body">Admins judged the AI by what happened when it didn’t know. Clear exits earned more trust than clever answers.</p></div>
+        <div class="learning-block reveal"><p class="learning-num">Learning 01</p><p class="learning-title">Fallbacks are the product</p><p class="learning-body">Default action decides where a call goes when the receptionist can’t help. Making that exit clear and easy to set mattered as much as any answer the AI gives.</p></div>
         <div class="learning-block reveal"><p class="learning-num">Learning 02</p><p class="learning-title">Design the conversation, not just the settings</p><p class="learning-body">Every toggle in the portal becomes something a caller hears. Writing those moments out kept the settings honest.</p></div>
-        <div class="learning-block reveal"><p class="learning-num">Learning 03</p><p class="learning-title">Visibility builds adoption</p><p class="learning-body">Recordings and transcripts turned the AI from a black box into something admins could improve.</p></div>
+        <div class="learning-block reveal"><p class="learning-num">Learning 03</p><p class="learning-title">Testing data steered us to autonomous-only</p><p class="learning-body">Dropping scripted meant setting aside finished design work. The testing results made that an easy case to make, and the product got simpler for it.</p></div>
+        <div class="learning-block reveal"><p class="learning-num">Learning 04</p><p class="learning-title">Unshipped work still had impact</p><p class="learning-body">The conversational receptionist was not built on its own. Its structure became the way agents are created in AI Agent Studio.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- References -->
-<section class="references-section">
+<section class="references-section references-section--row">
   <div class="container">
-    <span class="label">References &amp; More</span>
-    <div class="references-grid">
-      <a href="https://www.webex.com" target="_blank" rel="noopener" class="reference-card"><span class="reference-domain">webex.com</span><p class="reference-desc">Webex Calling, the product AI Receptionist is part of.</p><span class="reference-link">Visit →</span></a>
-      <a href="https://help.webex.com" target="_blank" rel="noopener" class="reference-card"><span class="reference-domain">help.webex.com</span><p class="reference-desc">Public documentation for setting up AI Receptionist in Control Hub.</p><span class="reference-link">Visit →</span></a>
-      <a href="https://www.tingranliu.com" target="_blank" rel="noopener" class="reference-card"><span class="reference-domain">tingranliu.com</span><p class="reference-desc">More case studies, including Flow Designer and Mode Management.</p><span class="reference-link">Visit →</span></a>
-    </div>
+    <a class="ref-row" href="https://blog.webex.com/collaboration/ai-receptionist-for-webex-calling-is-now-generally-available/" target="_blank" rel="noopener">
+      <span class="ref-row-label">Reference</span>
+      <span class="ref-row-title">AI Receptionist for Webex Calling is Now Generally Available <span class="ref-row-source">— Webex Blog</span></span>
+      <span class="ref-row-domain">blog.webex.com <span aria-hidden="true">↗</span></span>
+    </a>
   </div>
 </section>
 
@@ -1079,6 +1106,20 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   zone.addEventListener('mouseleave',function(){
     card.classList.remove('tilting'); card.style.transform=''; card.style.boxShadow='';
   });
+})();
+</script>
+<script>
+(function(){
+  var fan=document.querySelector('.pfan'); if(!fan) return;
+  var cards=[].slice.call(fan.querySelectorAll('.pfan-card')), dots=[].slice.call(fan.querySelectorAll('.pfan-dot')), n=cards.length;
+  function show(a){
+    cards.forEach(function(c,i){ var p=((i-a)%n+n)%n; if(p>n/2) p-=n; c.setAttribute('data-pos',p); });
+    dots.forEach(function(d,i){ d.setAttribute('aria-pressed', i===a ? 'true':'false'); });
+    fan.setAttribute('data-active',a);
+  }
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){ show(i); }); });
+  cards.forEach(function(c,i){ c.addEventListener('click',function(){ show(i); }); });
+  show(parseInt(fan.getAttribute('data-active'),10)||0);
 })();
 </script>
 </body>
