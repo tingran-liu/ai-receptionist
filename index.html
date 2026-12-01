@@ -750,7 +750,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
               <li class="ba-item">Callers adapt to the menu tree</li>
               <li class="ba-item">Transfers by extension number</li>
               <li class="ba-item">No view of what callers actually asked</li>
-              <li class="ba-item">Calls end when the menu runs out</li>
+              <li class="ba-item">Calls end when no menu option fits</li>
             </ul></div>
             <div class="ba-col ba-col--after"><p class="ba-label ba-label--after">After</p><ul class="ba-list">
               <li class="ba-item">Callers say what they need, in their own words</li>
@@ -769,7 +769,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <!-- STATS BREAK -->
 <section class="section--dark stats-break">
   <div style="max-width:860px;margin:0 auto;padding:0 64px;width:100%;">
-    <p class="stats-break-heading">The shape of the work, before you read the story.</p>
+    <p class="stats-break-heading">The work in numbers.</p>
     <div class="stats-dark-grid">
       <div class="stat-dark-block reveal"><span class="stat-dark-number">7</span><span class="stat-dark-label">Setup areas</span><p class="stat-dark-context">From first greeting to time limits.</p></div>
       <div class="stat-dark-block reveal"><span class="stat-dark-number">1</span><span class="stat-dark-label">Admin portal</span><p class="stat-dark-context">All in Control Hub.</p></div>
@@ -784,7 +784,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <span class="tag tag--accent section-tag">03 — Phase 1</span>
     <h2 class="h2" style="margin-bottom:20px;">Initial types of AI receptionists</h2>
     <img class="ctx-fig reveal" src="img/the-context.svg" width="472" height="683" loading="lazy" alt="Scripted: Scripted AI Receptionists follow a set of clear rules and examples to make sure they always give the right answer. Example: automate specific tasks like appointment scheduling and cancellations. Autonomous: Autonomous AI Receptionists use large language models (LLMs) and goal-driven instructions to adapt dynamically, use knowledge bases, and execute actions. Example: answer general questions, take messages, and connect callers to the right team.">
-    <p class="body-lg section-intro" style="max-width:720px">Webex Calling started work on AI Receptionist in early 2025 with two types in the plan. A scripted receptionist follows responses the admin writes. An autonomous one generates its answers from guidelines and a knowledge base. Both begin with the same two-screen creation flow, and the second screen is the choice between them. The example throughout is a dental clinic that wants callers to book an appointment.</p>
+    <p class="body-lg section-intro" style="max-width:720px">Webex Calling started work on AI Receptionist in early 2025 with two types planned. A scripted receptionist follows responses the admin writes. An autonomous one generates its answers from guidelines and a knowledge base. Both begin with the same two-screen creation flow, and the second screen is the choice between them. The example throughout is a dental clinic that wants callers to book an appointment.</p>
     <div class="shot-grid shot-grid--1 shot-grid--narrow">
 <figure class="reveal"><a href="img/air-s0-type.webp" target="_blank" rel="noopener"><img src="img/air-s0-type.webp" width="1600" height="1206" loading="lazy" alt="Create AI receptionist, step two: a choice between Autonomous and Scripted, each with a one-line description."></a><figcaption>The second screen of creation: Autonomous or Scripted.</figcaption></figure>
 </div>
@@ -793,17 +793,17 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-scripted.jpg" width="1920" height="1448" style="aspect-ratio:1920/1448" aria-label="Screen recording: creating a scripted AI Receptionist, reviewing its script, adding a book appointment intent, and previewing a call."><source src="air-scripted.mp4" type="video/mp4"></video><figcaption>Scripted, start to preview call. 1 min 55 s.</figcaption></figure>
     <div class="start-step">
 <p class="label start-step-num">Phase 1 · Scripted · 01</p>
-<h4 class="h4 start-step-title">A script that works on day one.</h4>
-<div class="start-step-text"><p class="body">A new scripted receptionist opens with seven starter intents and their responses already valid, so it can greet, help, say goodbye and hand a caller off from its first call. Intents, Entities, Responses and Default action sit together under Script. Default action decides where a call goes when the receptionist can’t help, with one setting for how many times it asks again first.</p></div>
+<h4 class="h4 start-step-title">A working script from the first call.</h4>
+<div class="start-step-text"><p class="body">A new scripted receptionist opens with seven starter intents and their responses already valid, so it can greet, help, say goodbye and transfer a caller from its first call. Intents, Entities, Responses and Default action sit together under Script. Default action decides where a call goes when the receptionist can’t help, with one setting for how many times it asks again first.</p></div>
 <div class="shot-grid shot-grid--3">
-<figure class="reveal"><a href="img/air-s1-overview.webp" target="_blank" rel="noopener"><img src="img/air-s1-overview.webp" width="1600" height="1206" loading="lazy" alt="Receptionist overview with General settings, Script and Activity, and Publish and Preview buttons."></a><figcaption>Where creation lands: settings, Script, Activity.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s1-overview.webp" target="_blank" rel="noopener"><img src="img/air-s1-overview.webp" width="1600" height="1206" loading="lazy" alt="Receptionist overview with General settings, Script and Activity, and Publish and Preview buttons."></a><figcaption>After creation: settings, Script and Activity.</figcaption></figure>
 <figure class="reveal"><a href="img/air-s2-intents.webp" target="_blank" rel="noopener"><img src="img/air-s2-intents.webp" width="1600" height="1206" loading="lazy" alt="Script, Intents tab, listing seven starter intents, each marked Valid."></a><figcaption>Seven starter intents, already valid.</figcaption></figure>
 <figure class="reveal"><a href="img/air-s3-default.webp" target="_blank" rel="noopener"><img src="img/air-s3-default.webp" width="1600" height="1206" loading="lazy" alt="Script, Default action tab: play a message and end the call, message to play, and retries before the default action set to 1."></a><figcaption>Default action, with one retry before it applies.</figcaption></figure>
 </div>
 </div>
     <div class="start-step">
 <p class="label start-step-num">Phase 1 · Scripted · 02</p>
-<h4 class="h4 start-step-title">One page to teach it something new.</h4>
+<h4 class="h4 start-step-title">Adding an intent on a single page.</h4>
 <div class="start-step-text"><p class="body">Add intent runs in the order an admin thinks: what it’s called, what callers say, what to collect, what to say back. The admin types one utterance and Generate variants writes the rest. When an utterance holds a value an entity recognizes, such as Monday or 3pm, that entity is linked and appears under Slot filling. Each slot’s question is a response the admin can add without leaving the page.</p></div>
 <div class="shot-grid shot-grid--3">
 <figure class="reveal"><a href="img/air-s4-utterances.webp" target="_blank" rel="noopener"><img src="img/air-s4-utterances.webp" width="1600" height="1206" loading="lazy" alt="Add intent with eleven utterances; date and time values are highlighted and two entities are linked."></a><figcaption>Eleven utterances. Dates and times link their entities.</figcaption></figure>
@@ -813,11 +813,11 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </div>
     <div class="start-step">
 <p class="label start-step-num">Phase 1 · Scripted · 03</p>
-<h4 class="h4 start-step-title">Heard before it’s live.</h4>
+<h4 class="h4 start-step-title">Preview before publishing.</h4>
 <div class="start-step-text"><p class="body">Saving puts the new intent at the top of the list. Publishing without a preview isn’t blocked: the admin is asked once, with Preview first as the main action. The preview is a call with a live transcript, opened over the page the admin is on.</p></div>
 <div class="shot-grid shot-grid--3">
 <figure class="reveal"><a href="img/air-s7-complete.webp" target="_blank" rel="noopener"><img src="img/air-s7-complete.webp" width="1600" height="1206" loading="lazy" alt="Completed intent: two required slots with their responses and Booking confirmation as the reply."></a><figcaption>The finished intent, readable top to bottom.</figcaption></figure>
-<figure class="reveal"><a href="img/air-s8-publish.webp" target="_blank" rel="noopener"><img src="img/air-s8-publish.webp" width="1600" height="1206" loading="lazy" alt="Dialog: Publish before preview? with Publish anyway and Preview first."></a><figcaption>A prompt, not a gate.</figcaption></figure>
+<figure class="reveal"><a href="img/air-s8-publish.webp" target="_blank" rel="noopener"><img src="img/air-s8-publish.webp" width="1600" height="1206" loading="lazy" alt="Dialog: Publish before preview? with Publish anyway and Preview first."></a><figcaption>A reminder to preview, without blocking publishing.</figcaption></figure>
 <figure class="reveal"><a href="img/air-s9-preview.webp" target="_blank" rel="noopener"><img src="img/air-s9-preview.webp" width="1600" height="1206" loading="lazy" alt="Preview call panel showing the receptionist’s greeting as a transcript, with Mute and End call."></a><figcaption>A preview call with a live transcript.</figcaption></figure>
 </div>
 </div>
@@ -836,7 +836,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </div>
     <div class="start-step">
 <p class="label start-step-num">Phase 1 · Autonomous · 02</p>
-<h4 class="h4 start-step-title">Give it an exit, knowledge, and intents.</h4>
+<h4 class="h4 start-step-title">Default action, knowledge base and intents.</h4>
 <div class="start-step-text"><p class="body">Default action is either play a message and end the call, or transfer to a user, a resource, an organization contact or a number. A knowledge base answers questions. An intent is a name, a description and where to transfer. There are no utterances to write.</p></div>
 <div class="shot-grid shot-grid--3">
 <figure class="reveal"><a href="img/air-a4-default.webp" target="_blank" rel="noopener"><img src="img/air-a4-default.webp" width="1600" height="1206" loading="lazy" alt="Default action set to Transfer call, with contact types User, Resource, Organization contact and Number."></a><figcaption>Default action: where a call goes when it can’t help.</figcaption></figure>
@@ -850,8 +850,8 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <div class="start-step-text"><p class="body">The same prompt and the same preview call as scripted. Publishing applies later updates automatically, and Unpublish in the overflow menu stops the receptionist from taking calls.</p></div>
 <div class="shot-grid shot-grid--3">
 <figure class="reveal"><a href="img/air-a7-preview.webp" target="_blank" rel="noopener"><img src="img/air-a7-preview.webp" width="1600" height="1206" loading="lazy" alt="Preview call panel over the overview page, with the greeting transcribed."></a><figcaption>The same preview call.</figcaption></figure>
-<figure class="reveal"><a href="img/air-a8-publish.webp" target="_blank" rel="noopener"><img src="img/air-a8-publish.webp" width="1600" height="1206" loading="lazy" alt="Publish AI Receptionist dialog explaining that future updates apply automatically."></a><figcaption>Publishing says what happens next.</figcaption></figure>
-<figure class="reveal"><a href="img/air-a9-published.webp" target="_blank" rel="noopener"><img src="img/air-a9-published.webp" width="1600" height="1206" loading="lazy" alt="Overview with a Published status and the overflow menu open, showing Delete and Unpublish."></a><figcaption>Published. Unpublish sits in the overflow menu.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a8-publish.webp" target="_blank" rel="noopener"><img src="img/air-a8-publish.webp" width="1600" height="1206" loading="lazy" alt="Publish AI Receptionist dialog explaining that future updates apply automatically."></a><figcaption>The publish dialog explains what happens next.</figcaption></figure>
+<figure class="reveal"><a href="img/air-a9-published.webp" target="_blank" rel="noopener"><img src="img/air-a9-published.webp" width="1600" height="1206" loading="lazy" alt="Overview with a Published status and the overflow menu open, showing Delete and Unpublish."></a><figcaption>Published. Unpublish is in the overflow menu.</figcaption></figure>
 </div>
 </div>
 
@@ -868,7 +868,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--white" id="findings">
   <div class="container">
     <span class="tag tag--accent section-tag">04 — What testing showed</span>
-    <h2 class="h2" style="margin-bottom:20px;">Scripted asked too much of everyone.</h2>
+    <h2 class="h2" style="margin-bottom:20px;">Scripted demanded too much from admins and callers.</h2>
     <p class="body-lg section-intro" style="max-width:720px">Moderated testing compared the two types. The numbers favored autonomous, and the problems participants described fell into three groups.</p>
     <div class="tf-figs reveal">
       <img class="tf-fig tf-fig--setup" src="img/testing-setup.svg" width="1334" height="463" loading="lazy" alt="Testing setup. Method: moderated testing; the research team moderated all sessions and the design team helped with note-taking and follow-up questions. 2 partners: NexGen and Lumen, two primary Cisco partners sourcing IT services to SMB customers. 10 participants: 5 from each partner.">
@@ -953,7 +953,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </div>
     <div class="start-step">
 <p class="label start-step-num">Phase 2 · 02</p>
-<h4 class="h4 start-step-title">A clear next move.</h4>
+<h4 class="h4 start-step-title">Clear next steps.</h4>
 <div class="start-step-text"><p class="body">The last screen confirms the receptionist exists and offers three next steps: add an intent, review the knowledge base, manage tools.</p></div>
 <div class="shot-grid shot-grid--2">
 <figure class="reveal"><a href="img/air-l5-created.webp" target="_blank" rel="noopener"><img src="img/air-l5-created.webp" width="1600" height="1204" loading="lazy" alt="Success screen: AI receptionist is created successfully, with three cards for Add intent, Review knowledge base and Manage tools."></a><figcaption>Created, with three ways to continue.</figcaption></figure>
@@ -1000,7 +1000,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-describe.jpg" width="1920" height="1202" style="aspect-ratio:1920/1202" aria-label="Screen recording: describing a receptionist in a prompt, choosing a business type, filling a short inline form, and landing on the overview."><source src="air-describe.mp4" type="video/mp4"></video><figcaption>From one sentence to a configured receptionist. 43 s.</figcaption></figure>
     <div class="start-step">
 <h4 class="h4 start-step-title">A conversation in place of a form.</h4>
-<div class="start-step-text"><p class="body">Three ways in: describe it, start from a template, or build it manually. After the description, one follow-up question narrows the business type. A short form inside the conversation collects the three things the system can’t infer: name, location and phone number. The result is the same overview as before, with Default action, Intents, Integrations and Transfer by name grouped under Actions.</p></div>
+<div class="start-step-text"><p class="body">Three ways to start: describe it, start from a template, or build it manually. After the description, one follow-up question narrows the business type. A short form inside the conversation collects the three things the system can’t infer: name, location and phone number. The result is the same overview as before, with Default action, Intents, Integrations and Transfer by name grouped under Actions.</p></div>
 <div class="shot-grid shot-grid--2">
 <figure class="reveal"><a href="img/air-d1-prompt.webp" target="_blank" rel="noopener"><img src="img/air-d1-prompt.webp" width="1600" height="1002" loading="lazy" alt="Create an AI Receptionist: a prompt box to describe it, with a Build manually button below."></a><figcaption>Describe it, or build manually.</figcaption></figure>
 <figure class="reveal"><a href="img/air-d2-industry.webp" target="_blank" rel="noopener"><img src="img/air-d2-industry.webp" width="1600" height="1002" loading="lazy" alt="Follow-up question: what would you like your AI receptionist to help with, with a list of business types."></a><figcaption>One follow-up question.</figcaption></figure>
