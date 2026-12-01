@@ -610,6 +610,9 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 .chap figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:10px;line-height:1.5}
 @media (max-width:980px){.chap-panel{grid-template-columns:1fr;padding:18px;gap:18px}.chap-stage{order:-1}.chap-title{font-size:20px;margin-bottom:10px}.chap-desc{display:none}.chap-list{grid-template-columns:1fr 1fr;gap:2px 12px}.chap-sep{margin:0;padding:0;border:0}}
 @media (prefers-reduced-motion:reduce){.chap-item,.chap-name,.chap-desc{transition:none}}
+.start-sub{margin-top:44px}
+.start-step-title+.start-sub{margin-top:28px}
+.start-sub-title{font-family:var(--font-primary);font-size:18px;font-weight:600;line-height:1.3;color:#1A1A1A;margin:0 0 8px}
 .decision-band{background:#F1EFF8;padding:96px 0}
 .decision{font-family:var(--font-primary)}
 .decision-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(82,70,239,0.12);color:#5246EF;font-size:14px;font-weight:500;line-height:1.3}
@@ -973,10 +976,21 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
     <div class="start-step">
 <p class="label start-step-num">Phase 2 · 04</p>
 <h4 class="h4 start-step-title">Routing without scripting.</h4>
-<div class="start-step-text"><p class="body">An intent is a name, a description and a destination, up to nine per receptionist. Transfer by name lets a caller ask for a person directly, and include and exclude lists set who can be reached.</p></div>
+<div class="start-sub">
+<h5 class="start-sub-title">Transfer by intent</h5>
+<div class="start-step-text"><p class="body">An intent is a name, a description and a destination, up to nine per receptionist. When a caller’s request matches the description, the call goes to that user or group.</p></div>
 <div class="shot-grid shot-grid--2">
-<figure class="reveal"><a href="img/air-i7-intent.webp" target="_blank" rel="noopener"><img src="img/air-i7-intent.webp" width="1600" height="1004" loading="lazy" alt="Add intent form: name, description, Transfer to a user, and a list of configured intents."></a><figcaption>An intent: name, description, destination.</figcaption></figure>
-<figure class="reveal"><a href="img/air-i8-tbn.webp" target="_blank" rel="noopener"><img src="img/air-i8-tbn.webp" width="1600" height="1004" loading="lazy" alt="Transfer by name turned on, with an include list for the organization and an exclude list."></a><figcaption>Transfer by name, with include and exclude lists.</figcaption></figure>
+<figure class="reveal"><a href="img/air-r1-intent-add.webp" target="_blank" rel="noopener"><img src="img/air-r1-intent-add.webp" width="1600" height="1204" loading="lazy" alt="Add intent form: intent name book_appointment, a description, and Transfer to a user."></a><figcaption>An intent: name, description, destination.</figcaption></figure>
+<figure class="reveal"><a href="img/air-r2-intent-list.webp" target="_blank" rel="noopener"><img src="img/air-r2-intent-list.webp" width="1600" height="1204" loading="lazy" alt="Intents page listing one intent with its name, Transfer to and Transfer entity."></a><figcaption>The intent, listed with where it sends the call.</figcaption></figure>
+</div>
+</div>
+<div class="start-sub">
+<h5 class="start-sub-title">Transfer by name</h5>
+<div class="start-step-text"><p class="body">Transfer by name lets a caller ask for a person directly. The include list sets which locations can be reached, and the exclude list removes specific people or resources.</p></div>
+<div class="shot-grid shot-grid--2">
+<figure class="reveal"><a href="img/air-r3-tbn-overview.webp" target="_blank" rel="noopener"><img src="img/air-r3-tbn-overview.webp" width="1600" height="1204" loading="lazy" alt="Overview with a Transfer by name row showing Enabled."></a><figcaption>Transfer by name, shown as Enabled on the overview.</figcaption></figure>
+<figure class="reveal"><a href="img/air-r4-tbn-settings.webp" target="_blank" rel="noopener"><img src="img/air-r4-tbn-settings.webp" width="1600" height="1204" loading="lazy" alt="Transfer by name turned on, with an include list of two locations and an exclude list of users."></a><figcaption>Include by location, exclude by person.</figcaption></figure>
+</div>
 </div>
 </div>
     <div class="start-step">
