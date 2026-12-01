@@ -593,6 +593,23 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 .hero-concept a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(55,65,81,.35);padding-bottom:2px}
 .hero-concept a:hover{color:var(--color-accent);border-bottom-color:currentColor}
 .tag-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:0 10px;vertical-align:middle;position:relative;top:-1px}
+.chap{margin:40px 0 0;max-width:1240px}
+.chap-panel{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:28px;align-items:center;padding:28px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0D0F1F 0%,#141833 60%,#1B2150 100%)}
+.chap-title{font-family:var(--font-primary);font-size:26px;line-height:1.15;font-weight:700;color:#fff;margin:0 0 22px}
+.chap-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.chap-sep{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.chap-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;margin-left:-10px;border-radius:10px;cursor:pointer;font-family:var(--font-primary);transition:background .2s}
+.chap-item:hover{background:rgba(255,255,255,.06)}
+.chap-item:focus-visible{outline:2px solid #A9A2FF;outline-offset:2px}
+.chap-name{display:block;font-size:16px;font-weight:600;line-height:1.3;color:rgba(169,162,255,.55);transition:color .2s}
+.chap-n{display:inline-block;width:1.3em;font-family:var(--font-mono);font-size:12px;font-weight:500}
+.chap-desc{display:block;font-size:13px;line-height:1.45;color:rgba(255,255,255,.38);margin-top:2px;transition:color .2s}
+.chap-item[aria-current="true"] .chap-name{color:#B7B1FF}
+.chap-item[aria-current="true"] .chap-desc{color:#fff}
+.chap-stage video{display:block;width:100%;height:auto;aspect-ratio:1920/1444;border-radius:10px;background:#F5F5F5}
+.chap figcaption{font-size:13px;color:var(--color-text-secondary);margin-top:10px;line-height:1.5}
+@media (max-width:980px){.chap-panel{grid-template-columns:1fr;padding:18px;gap:18px}.chap-stage{order:-1}.chap-title{font-size:20px;margin-bottom:10px}.chap-desc{display:none}.chap-list{grid-template-columns:1fr 1fr;gap:2px 12px}.chap-sep{margin:0;padding:0;border:0}}
+@media (prefers-reduced-motion:reduce){.chap-item,.chap-name,.chap-desc{transition:none}}
 .decision-band{background:#F1EFF8;padding:96px 0}
 .decision{font-family:var(--font-primary)}
 .decision-pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(82,70,239,0.12);color:#5246EF;font-size:14px;font-weight:500;line-height:1.3}
@@ -898,9 +915,25 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   <div class="container">
     <span class="tag tag--accent section-tag">05 — Phase 2</span>
     <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — check copy before publishing</p>
-    <h2 class="h2" style="margin-bottom:20px;">Autonomous only, set up in five steps.</h2>
+    <h2 class="h2" style="margin-bottom:20px;">Autonomous only, set up in four steps.</h2>
     <p class="body-lg section-intro" style="max-width:720px">With one type left, the choice screen went away. Creation became a guided flow that ends with a receptionist ready for its first call.</p>
-    <figure class="start-video reveal"><video controls playsinline preload="none" poster="air-iteration.jpg" width="1920" height="1444" style="aspect-ratio:1920/1444" aria-label="Screen recording in light mode: the five-step creation flow, the overview, and adding a tool from an integration."><source src="air-iteration.mp4" type="video/mp4"></video><figcaption>The iterated product, from Create to adding a tool from an integration. 44 s.</figcaption></figure>
+    <figure class="chap reveal">
+      <div class="chap-panel">
+        <div class="chap-side">
+          <p class="chap-title">Set up an AI Receptionist</p>
+          <ol class="chap-list">
+            <li><button type="button" class="chap-item" data-t="0" aria-current="true"><span class="chap-name"><span class="chap-n">1</span>General settings</span><span class="chap-desc">Location, name, AI engine, phone number, language and voice</span></button></li>
+            <li><button type="button" class="chap-item" data-t="4.8"><span class="chap-name"><span class="chap-n">2</span>Receptionist guidelines</span><span class="chap-desc">Start from a template, then edit the goal and guidelines</span></button></li>
+            <li><button type="button" class="chap-item" data-t="10.7"><span class="chap-name"><span class="chap-n">3</span>Knowledge base</span><span class="chap-desc">Choose what the receptionist answers from</span></button></li>
+            <li><button type="button" class="chap-item" data-t="14.5"><span class="chap-name"><span class="chap-n">4</span>Default action</span><span class="chap-desc">Where a call goes when the receptionist can’t help</span></button></li>
+            <li class="chap-sep"><button type="button" class="chap-item" data-t="18.5"><span class="chap-name">Review</span><span class="chap-desc">Check the settings and create</span></button></li>
+            <li><button type="button" class="chap-item" data-t="28.4"><span class="chap-name">Integrations</span><span class="chap-desc">Add tools from approved apps</span></button></li>
+          </ol>
+        </div>
+        <div class="chap-stage"><video controls playsinline preload="none" poster="air-iteration.jpg" width="1920" height="1444" aria-label="Screen recording in light mode: the four setup steps, the review, the overview, and adding a tool from an integration."><source src="air-iteration.mp4" type="video/mp4"></video></div>
+      </div>
+      <figcaption>The iterated product, from Create to adding a tool from an integration. 44 s. Select a step to jump to it.</figcaption>
+    </figure>
     <div class="start-step">
 <p class="label start-step-num">Phase 2 · Light and dark</p>
 <h4 class="h4 start-step-title">One design, two modes.</h4>
@@ -912,10 +945,10 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </div>
     <div class="start-step">
 <p class="label start-step-num">Phase 2 · 01</p>
-<h4 class="h4 start-step-title">Five steps, one decision each.</h4>
-<div class="start-step-text"><p class="body">General settings, Receptionist guidelines, Knowledge base, Default action, Review. Each step asks for one kind of decision, and Next stays off until the required fields are filled.</p></div>
+<h4 class="h4 start-step-title">Four steps, one decision each.</h4>
+<div class="start-step-text"><p class="body">General settings, Receptionist guidelines, Knowledge base, Default action. Each step asks for one kind of decision, and Next stays off until the required fields are filled. A review screen then shows everything before the receptionist is created.</p></div>
 <div class="shot-grid shot-grid--2">
-<figure class="reveal"><a href="img/air-l1-general.webp" target="_blank" rel="noopener"><img src="img/air-l1-general.webp" width="1600" height="1204" loading="lazy" alt="Create AI receptionist, step one of five: location, name, AI engine, phone number, language and voice."></a><figcaption>Step one: what a phone line needs.</figcaption></figure>
+<figure class="reveal"><a href="img/air-l1-general.webp" target="_blank" rel="noopener"><img src="img/air-l1-general.webp" width="1600" height="1204" loading="lazy" alt="Create AI receptionist, step one of four: location, name, AI engine, phone number, language and voice."></a><figcaption>Step one: what a phone line needs.</figcaption></figure>
 <figure class="reveal"><a href="img/air-l2-default.webp" target="_blank" rel="noopener"><img src="img/air-l2-default.webp" width="1600" height="1204" loading="lazy" alt="Step four: Default action set to Play a message and end the call, with default or custom message."></a><figcaption>Step four: the default action.</figcaption></figure>
 </div>
 </div>
@@ -1142,6 +1175,22 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   dots.forEach(function(d,i){ d.addEventListener('click',function(){ show(i); }); });
   cards.forEach(function(c,i){ c.addEventListener('click',function(){ show(i); }); });
   show(parseInt(fan.getAttribute('data-active'),10)||0);
+})();
+</script>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('.chap'),function(c){
+    var v=c.querySelector('video'), items=[].slice.call(c.querySelectorAll('.chap-item'));
+    if(!v||!items.length) return;
+    var times=items.map(function(b){return parseFloat(b.getAttribute('data-t'))||0;});
+    function mark(){ var t=v.currentTime, a=0; for(var i=0;i<times.length;i++){ if(t>=times[i]-0.05) a=i; }
+      items.forEach(function(b,i){ if(i===a) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); }); }
+    v.addEventListener('timeupdate',mark); v.addEventListener('seeked',mark);
+    items.forEach(function(b,i){ b.addEventListener('click',function(){
+      function go(){ try{ v.currentTime=times[i]+0.05; }catch(e){} var p=v.play(); if(p&&p.catch) p.catch(function(){}); mark(); }
+      if(v.readyState>=1) go(); else { v.addEventListener('loadedmetadata',go,{once:true}); v.load(); }
+    }); });
+  });
 })();
 </script>
 </body>
